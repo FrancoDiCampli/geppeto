@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import InputError from '@/components/input-error';
+import CodigoDisplay from '@/components/CodigoDisplay';
 import { Save, X } from 'lucide-react';
 
 interface Articulo {
@@ -26,6 +27,7 @@ interface Articulo {
         id: number;
         ruta: string;
         url: string;
+        url_thumb?: string;
     }>;
 }
 
@@ -85,11 +87,13 @@ export default function Edit({ articulo, categorias, marcas, suppliers }: Props)
         <AppLayout>
             <Head title="Editar Artículo" />
             
-            <Card className="max-w-2xl">
-                <CardHeader>
-                    <CardTitle>Editar Artículo</CardTitle>
-                </CardHeader>
-                <CardContent>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="lg:col-span-2">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Editar Artículo</CardTitle>
+                        </CardHeader>
+                        <CardContent>
                     <form onSubmit={submit} className="space-y-4">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
@@ -129,12 +133,20 @@ export default function Edit({ articulo, categorias, marcas, suppliers }: Props)
                             </div>
                             <div>
                                 <Label htmlFor="medida">Medida *</Label>
-                                <Input
-                                    id="medida"
-                                    value={data.medida}
-                                    onChange={(e) => setData('medida', e.target.value)}
-                                    error={errors.medida}
-                                />
+                                <Select value={data.medida} onValueChange={(value) => setData('medida', value)}>
+                                    <SelectTrigger>
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="Unidad">Unidad</SelectItem>
+                                        <SelectItem value="Kg">Kg</SelectItem>
+                                        <SelectItem value="Litro">Litro</SelectItem>
+                                        <SelectItem value="Metro">Metro</SelectItem>
+                                        <SelectItem value="Caja">Caja</SelectItem>
+                                        <SelectItem value="Pack">Pack</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                                {errors.medida && <p className="text-sm text-red-600 mt-1">{errors.medida}</p>}
                             </div>
                             <div>
                                 <Label htmlFor="precio">Precio *</Label>
@@ -236,8 +248,8 @@ export default function Edit({ articulo, categorias, marcas, suppliers }: Props)
                                 <div className="grid grid-cols-4 gap-4 mt-2">
                                     {articulo.imagenes.map((image) => (
                                         <div key={image.id} className="relative">
-                                            <img 
-                                                src={image.url} 
+                                            <img
+                                                src={image.url_thumb || image.url}
                                                 alt={articulo.articulo}
                                                 className="w-full h-24 object-cover rounded border"
                                             />
@@ -267,7 +279,7 @@ export default function Edit({ articulo, categorias, marcas, suppliers }: Props)
                                     setData('imagenes', files);
                                 }}
                             />
-                            <p className="text-sm text-gray-500 mt-1">Puedes seleccionar múltiples imágenes (JPEG, PNG, JPG, GIF - Máx 2MB cada una)</p>
+                            <p className="text-sm text-gray-500 mt-1">Puedes seleccionar múltiples imágenes (JPEG, PNG, JPG, GIF - Máx 5MB cada una). Las imágenes se redimensionan automáticamente.</p>
                             <InputError message={errors.imagenes} />
                         </div>
 
@@ -280,8 +292,17 @@ export default function Edit({ articulo, categorias, marcas, suppliers }: Props)
                             </Button>
                         </div>
                     </form>
-                </CardContent>
-            </Card>
+                        </CardContent>
+                    </Card>
+                </div>
+                
+                <div>
+                    <CodigoDisplay 
+                        articuloId={articulo.id} 
+                        articuloNombre={articulo.articulo} 
+                    />
+                </div>
+            </div>
         </AppLayout>
     );
 }

@@ -4,7 +4,7 @@ import { NavUser } from '@/components/nav-user';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import { BookOpen, Folder, LayoutGrid, Users, Package, Tag, ShoppingCart, FileText, Settings, Truck } from 'lucide-react';
+import { BookOpen, Folder, LayoutGrid, Users, Package, Tag, ShoppingCart, FileText, Settings, Truck, MessageSquare, Brain, ShoppingBag, PackageCheck, Camera } from 'lucide-react';
 import AppLogo from './app-logo';
 
 const mainNavItems: NavItem[] = [
@@ -62,6 +62,11 @@ const mainNavItems: NavItem[] = [
                 title: 'Presupuestos',
                 href: '/presupuestos',
             },
+            {
+                title: 'Entregas Pendientes',
+                href: '/entregas',
+                icon: PackageCheck,
+            },
         ],
     },
     {
@@ -84,6 +89,20 @@ const mainNavItems: NavItem[] = [
         ],
     },
     {
+        title: 'IA',
+        icon: Brain,
+        items: [
+            {
+                title: 'Asistente IA',
+                href: '/chat',
+            },
+            {
+                title: 'Asistente Compras',
+                href: '/asistente-compras',
+            },
+        ],
+    },
+    {
         title: 'Configuración',
         icon: Settings,
         items: [
@@ -102,6 +121,10 @@ const mainNavItems: NavItem[] = [
             {
                 title: 'Registro de Actividad',
                 href: '/activity-log',
+            },
+            {
+                title: 'AFIP',
+                href: '/settings/afip',
             },
         ],
     },

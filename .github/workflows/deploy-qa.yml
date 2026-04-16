@@ -1,0 +1,42 @@
+name: Deploy to Hostinger VPS (QA)
+
+on:
+  push:
+    branches:
+      - qa
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: 🚀 Deploy to VPS
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: 22
+          command_timeout: 30m
+          script: |
+            # Fix git ownership
+            git config --global --add safe.directory /var/www/html/qa
+
+            cd /var/www/html/qa
+
+            echo "📥 Pulling latest changes from qa branch..."
+            git pull origin qa
+
+            echo "🐳 Rebuilding Docker containers..."
+            make build && make up
+
+            echo "✅ Deployment completed successfully!"
+
+      - name: Notify
+        uses: 8398a7/action-slack@v3
+        with:
+          status: ${{ job.status }}
+          fields: repo,message,commit,author,action,eventName,ref,workflow
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        if: always()

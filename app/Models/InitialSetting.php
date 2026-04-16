@@ -18,8 +18,13 @@ class InitialSetting extends Model
         'localidad',
         'provincia',
         'condicioniva',
+        'iibb',
         'inicioactividades',
         'puntoventa',
+        'afip_ambiente',
+        'mp_access_token',
+        'mp_public_key',
+        'mp_ambiente',
         'nombrefantasia',
         'domiciliocomercial',
         'tagline',
@@ -32,7 +37,7 @@ class InitialSetting extends Model
     ];
 
     protected $casts = [
-        'cuit' => 'integer',
+        'cuit' => 'string',
         'codigopostal' => 'integer',
         'puntoventa' => 'integer',
         'numfactura' => 'integer',

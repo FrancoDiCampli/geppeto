@@ -18,6 +18,8 @@ class Articulo extends Model
         'marca_id',
         'supplier_id',
         'stockminimo',
+        'codigo_barras',
+        'codigo_qr',
     ];
 
     public function categoria()
@@ -50,5 +52,23 @@ class Articulo extends Model
     public function imagenPrincipal()
     {
         return $this->hasOne(ArticuloImagen::class)->where('es_principal', true);
+    }
+
+    public function inventario()
+    {
+        return $this->hasOne(Inventario::class);
+    }
+
+    public function getPrecioVentaAttribute()
+    {
+        // Intentar obtener precio de lista por defecto
+        $listaPorDefecto = $this->listasPrecios()->wherePivot('precio', '>', 0)->first();
+        
+        if ($listaPorDefecto) {
+            return $listaPorDefecto->pivot->precio;
+        }
+        
+        // Si no hay lista de precios, usar precio base
+        return $this->precio ?? 0;
     }
 }
